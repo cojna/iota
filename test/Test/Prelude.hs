@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE DataKinds #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 
@@ -50,6 +51,7 @@ withTLEmsec msec action = do
     Just x -> return x
     Nothing -> throwIO (TimeLimitExceeded msec)
 
+#if !MIN_VERSION_QuickCheck(2,17,0)
 instance (Arbitrary a) => Arbitrary (Min a) where
   arbitrary = Min <$> arbitrary
 
@@ -61,6 +63,7 @@ instance (Arbitrary a) => Arbitrary (First a) where
 
 instance (Arbitrary a) => Arbitrary (Last a) where
   arbitrary = Last <$> arbitrary
+#endif
 
 newtype Prime a = Prime {getPrime :: a}
   deriving (Eq, Ord, Show)

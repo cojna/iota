@@ -16,7 +16,7 @@ jobs:
         stack-lts:
           - lts-23.0  # GHC 9.8.4
           - lts-24.0  # GHC 9.10.2
-          - nightly-2025-07-15 # GHC 9.12.2
+          - lts-25.0  # GHC 9.12.5
       fail-fast: false
     steps:
       - name: Checkout
